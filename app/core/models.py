@@ -6,7 +6,7 @@ from typing import Optional,List
 import uuid
 
 class LetterStatus(str, Enum):
-    CORRET = "corret"
+    CORRET = "correct"
     MISPLACED = "misplaced"
     INCORRECT = "incorrect"
 
@@ -39,5 +39,3 @@ class GameSession(BaseModel):
         return self.max_attempts - self.attempts_count
 
 
-class LetterFeedback:
-    pass

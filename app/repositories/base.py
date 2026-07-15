@@ -16,5 +16,5 @@ class WordRepository(ABC):
     async def get_random_word(self) -> str:
         pass
     @abstractmethod
-    async def is_valid(self, word:str) -> bool:
+    async def is_valid_word(self, word:str) -> bool:
         pass

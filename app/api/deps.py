@@ -1,12 +1,12 @@
-from app.repositories import game_repository
 from app.repositories.game_repository import GameSessionRepository
-from app.repositories.word_repository import WordRepository
+from app.repositories.word_repository import ExternalWordRepository
 
-game_repository = GameSessionRepository
-word_repository = WordRepository
+_game_repository = GameSessionRepository()
+_word_repository = ExternalWordRepository()
 
 def get_game_repository() -> GameSessionRepository:
-    return game_repository
 
-def get_word_repository() -> WordRepository:
-    return word_repository
+    return _game_repository
+
+def get_word_repository() -> ExternalWordRepository:
+    return _word_repository

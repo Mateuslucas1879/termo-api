@@ -5,7 +5,7 @@ from app.repositories.base import GameRepository
 
 class GameSessionRepository(GameRepository):
     def __init__(self):
-        self._game = Dict[UUID,GameSession] = {}
+        self._game: Dict[UUID,GameSession] = {}
 
     def save(self,game:GameSession) -> None:
         self._game[game.id] = game
