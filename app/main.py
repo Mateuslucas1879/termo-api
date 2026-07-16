@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from app.api.v1.router import api_router
+from app.core.database import create_db_and_tables
+from app.api.v1.endpoints import game
+
 
 app = FastAPI(
     title="Termo API",
@@ -7,8 +10,7 @@ app = FastAPI(
     version="1.0.0",
 )
 
-app.include_router(api_router, prefix="/api/v1")
-
-@app.get("/")
-def read_root():
-    return {"Hello": "World"}
+@app.on_event("startup")
+def startup_event():
+    create_db_and_tables()
+app.include_router(game.router, prefix="/api/v1")
